@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Kader</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">🧑‍⚕️ Dashboard Kader</div>
+
+<div class="container">
+
+  <div id="list"></div>
+
+  <button onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+let data = JSON.parse(localStorage.getItem("dataAnak")) || {};
+let container = document.getElementById("list");
+
+let grouped = {};
+
+(data || []).forEach(d => {
+  let key = d.nama + " (Ibu: " + d.ibu + ")";
+  if(!grouped[key]) grouped[key] = [];
+  grouped[key].push(d);
+});
+
+for(let key in grouped){
+  let card = document.createElement("div");
+  card.className = "card";
+
+  let title = document.createElement("h4");
+  title.innerText = key;
+  card.appendChild(title);
+
+  grouped[key].forEach(d => {
+    let item = document.createElement("div");
+
+    let warna = d.status === "Stunting" ? "red" :
+                d.status === "Risiko" ? "yellow" : "green";
+
+    item.className = "list-item " + warna;
+
+    item.innerText = `
+Tanggal: ${d.tanggal}
+BB:${d.bb} TB:${d.tb} LILA:${d.lila} LK:${d.lk}
+Status: ${d.status}
+    `;
+
+    card.appendChild(item);
+  });
+
+  container.appendChild(card);
+}
+
+function logout(){
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

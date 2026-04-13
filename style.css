@@ -1,0 +1,80 @@
+body {
+  font-family: 'Segoe UI';
+  background: #eef2f7;
+  margin: 0;
+}
+
+.navbar {
+  background: #2E7D32;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+.container {
+  max-width: 420px;
+  margin: auto;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #4CAF50;
+  color: white;
+}
+
+.role {
+  display: flex;
+  gap: 10px;
+}
+
+.role button {
+  background: #ccc;
+  color: black;
+}
+
+.active {
+  background: #4CAF50 !important;
+  color: white !important;
+}
+
+.status-box {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.stunting { background: #ffebee; color: red; }
+.risiko { background: #fff3e0; color: orange; }
+.normal { background: #e8f5e9; color: green; }
+
+.list-item {
+  padding: 8px;
+  margin-top: 8px;
+  border-radius: 8px;
+}
+
+.red { background: #ffebee; }
+.yellow { background: #fff3e0; }
+.green { background: #e8f5e9; }

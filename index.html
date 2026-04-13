@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <div class="card">
+    <h2>👶 Sistem Monitoring Stunting</h2>
+    <p>Pilih peran Anda</p>
+
+    <div class="role">
+      <button onclick="pilihRole('ibu')" id="ibuBtn">Ibu</button>
+      <button onclick="pilihRole('kader')" id="kaderBtn">Kader</button>
+    </div>
+
+    <input type="text" id="username" placeholder="Nama Ibu / Kader">
+    <input type="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<script>
+let role = "";
+
+function pilihRole(r){
+  role = r;
+  document.getElementById("ibuBtn").classList.remove("active");
+  document.getElementById("kaderBtn").classList.remove("active");
+  document.getElementById(r+"Btn").classList.add("active");
+}
+
+function login(){
+  let user = document.getElementById("username").value;
+
+  if(!role || !user){
+    alert("Lengkapi data!");
+    return;
+  }
+
+  localStorage.setItem("user", user);
+  localStorage.setItem("role", role);
+
+  if(role === "ibu"){
+    window.location.href = "dashboard_ibu.html";
+  } else {
+    window.location.href = "dashboard_kader.html";
+  }
+}
+</script>
+
+</body>
+</html>

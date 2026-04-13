@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Ibu</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="navbar">👶 Dashboard Ibu</div>
+
+<div class="container">
+
+  <div class="card">
+    <h3 id="namaUser"></h3>
+  </div>
+
+  <div class="card">
+    <h3>Input Kunjungan</h3>
+
+    <input type="text" id="namaAnak" placeholder="Nama Anak">
+    <input type="date" id="tanggal">
+    <input type="number" id="bb" placeholder="Berat Badan (kg)">
+    <input type="number" id="tb" placeholder="Tinggi Badan (cm)">
+    <input type="number" id="lila" placeholder="LILA (cm)">
+    <input type="number" id="lk" placeholder="Lingkar Kepala (cm)">
+
+    <button onclick="simpan()">Simpan Data</button>
+
+    <div id="statusBox" class="status-box"></div>
+  </div>
+
+  <div class="card">
+    <h3>Riwayat Kunjungan</h3>
+    <div id="riwayat"></div>
+  </div>
+
+  <div class="card">
+    <h3>Grafik Pertumbuhan</h3>
+    <canvas id="chart"></canvas>
+  </div>
+
+  <button onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+let user = localStorage.getItem("user");
+document.getElementById("namaUser").innerText = "Halo, " + user;
+
+let chart;
+
+function simpan(){
+  let nama = document.getElementById("namaAnak").value;
+  let tanggal = document.getElementById("tanggal").value;
+  let bb = document.getElementById("bb").value;
+  let tb = document.getElementById("tb").value;
+  let lila = document.getElementById("lila").value;
+  let lk = document.getElementById("lk").value;
+
+  if(!nama || !tanggal){
+    alert("Isi data lengkap!");
+    return;
+  }
+
+  let status="", kelas="";
+
+  if(tb < 80){
+    status="Stunting"; kelas="stunting";
+  } else if(tb < 90){
+    status="Risiko"; kelas="risiko";
+  } else {
+    status="Normal"; kelas="normal";
+  }
+
+  let box = document.getElementById("statusBox");
+  box.innerText = status;
+  box.className = "status-box " + kelas;
+
+  let data = JSON.parse(localStorage.getItem("dataAnak")) || [];
+
+  data.push({
+    ibu:user,
+    nama:nama,
+    tanggal:tanggal,
+    bb:bb,
+    tb:tb,
+    lila:lila,
+    lk:lk,
+    status:status
+  });
+
+  localStorage.setItem("dataAnak", JSON.stringify(data));
+
+  tampilRiwayat();
+  tampilGrafik();
+}
+
+function tampilRiwayat(){
+  let data = JSON.parse(localStorage.getItem("dataAnak")) || [];
+  let container = document.getElementById("riwayat");
+  container.innerHTML = "";
+
+  data.filter(d => d.ibu === user).forEach(d => {
+    let div = document.createElement("div");
+    div.className = "list-item";
+
+    div.innerText = `
+${d.nama} | ${d.tanggal}
+BB:${d.bb} TB:${d.tb} LILA:${d.lila} LK:${d.lk}
+Status: ${d.status}
+    `;
+
+    container.appendChild(div);
+  });
+}
+
+function tampilGrafik(){
+  let data = JSON.parse(localStorage.getItem("dataAnak")) || [];
+  let filtered = data.filter(d => d.ibu === user);
+
+  let labels = filtered.map(d => d.tanggal);
+  let bb = filtered.map(d => d.bb);
+  let tb = filtered.map(d => d.tb);
+
+  if(chart) chart.destroy();
+
+  chart = new Chart(document.getElementById("chart"),{
+    type:'line',
+    data:{
+      labels:labels,
+      datasets:[
+        {label:'BB', data:bb},
+        {label:'TB', data:tb}
+      ]
+    }
+  });
+}
+
+function logout(){
+  window.location.href = "index.html";
+}
+
+tampilRiwayat();
+tampilGrafik();
+</script>
+
+</body>
+</html>
